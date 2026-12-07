@@ -608,7 +608,7 @@ export function Landing() {
           </a>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Timosha Learning · Semarang, Indonesia</span>
+          <span>© 2026 Timosha Learning. All Rights Reserved.</span>
           <span>
             Dibuat dengan perhatian, untuk setiap proses belajar. <Sparkles size={13} />
           </span>
