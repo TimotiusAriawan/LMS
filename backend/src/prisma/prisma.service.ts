@@ -15,8 +15,12 @@ export class PrismaService
       throw new Error(
         'DATABASE_URL is required. Use npm run dev from the project root for local development.',
       );
+    const connection = new URL(process.env.DATABASE_URL);
+    const ca = process.env.SUPABASE_CA_CERT;
+    if (ca) connection.searchParams.delete('sslmode');
     const pool = new Pool({
-      connectionString: process.env.DATABASE_URL,
+      connectionString: connection.href,
+      ssl: ca ? { ca, rejectUnauthorized: true } : undefined,
       max: Number(process.env.DB_POOL_SIZE || 5),
       connectionTimeoutMillis: 10000,
     });
