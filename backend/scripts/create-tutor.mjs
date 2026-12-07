@@ -19,7 +19,7 @@ if (
   process.exit(1);
 }
 const pool = new pg.Pool({ connectionString: DATABASE_URL, max: 1 });
-const db = new PrismaClient({ adapter: new PrismaPg(pool) });
+const db = new PrismaClient({ adapter: new PrismaPg(pool, { schema: process.env.DB_SCHEMA }) });
 try {
   if (
     await db.user.findUnique({

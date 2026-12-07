@@ -3,12 +3,18 @@
 import "dotenv/config";
 import { defineConfig } from "prisma/config";
 
+const connectionString = process.env.DIRECT_URL || process.env.DATABASE_URL;
+const migrationUrl = connectionString ? new URL(connectionString) : undefined;
+if (migrationUrl && process.env.DB_SCHEMA) {
+  migrationUrl.searchParams.set("schema", process.env.DB_SCHEMA);
+}
+
 export default defineConfig({
   schema: "prisma/schema.prisma",
   migrations: {
     path: "prisma/migrations",
   },
   datasource: {
-    url: process.env["DIRECT_URL"] || process.env["DATABASE_URL"],
+    url: migrationUrl?.toString(),
   },
 });

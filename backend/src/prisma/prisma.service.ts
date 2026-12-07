@@ -20,7 +20,7 @@ export class PrismaService
       max: Number(process.env.DB_POOL_SIZE || 5),
       connectionTimeoutMillis: 10000,
     });
-    const adapter = new PrismaPg(pool);
+    const adapter = new PrismaPg(pool, { schema: process.env.DB_SCHEMA });
     super({ adapter });
     this.pool = pool;
   }

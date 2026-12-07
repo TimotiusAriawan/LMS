@@ -18,7 +18,7 @@ const pool = new pg.Pool({
   connectionString: process.env.DATABASE_URL,
   max: 1,
 });
-const db = new PrismaClient({ adapter: new PrismaPg(pool) });
+const db = new PrismaClient({ adapter: new PrismaPg(pool, { schema: process.env.DB_SCHEMA }) });
 const tutorId = '11111111-1111-4111-8111-111111111111';
 const studentId = '22222222-2222-4222-8222-222222222222';
 const day = (offset, hour = 16) => {
