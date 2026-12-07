@@ -3,13 +3,16 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "dev": "node scripts/dev.mjs",
-    "preview": "node scripts/dev.mjs --preview",
-    "setup": "node scripts/setup.mjs",
-    "build": "node scripts/build.mjs",
-    "test": "npm --prefix backend run test:e2e",
-    "dev:web": "npm --prefix frontend run dev",
-    "dev:api": "npm --prefix backend run start:dev"
+    "dev": "node lms-system/scripts/dev.mjs",
+    "preview": "node lms-system/scripts/dev.mjs --preview",
+    "setup": "node lms-system/scripts/setup.mjs",
+    "build": "node lms-system/scripts/build.mjs",
+    "test": "npm --prefix lms-system/backend run test:e2e",
+    "dev:web": "npm --prefix lms-system/frontend run dev",
+    "dev:api": "npm --prefix lms-system/backend run start:dev",
+    "test:games": "node games/count-saga/tests/engine.test.cjs"
   },
-  "engines": { "node": ">=22.12.0" }
+  "engines": {
+    "node": ">=22.12.0"
+  }
 }
