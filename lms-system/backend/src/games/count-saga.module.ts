@@ -131,7 +131,7 @@ class CountSagaController {
       throw new ForbiddenException(
         'Penyimpanan game tersedia untuk akun Student.',
       );
-    return { id: req.user.id, name: req.user.name.slice(0, 24) };
+    return { id: req.user.id, name: req.user.name };
   }
 }
 

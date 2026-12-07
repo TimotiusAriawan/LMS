@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from './playlist.module.css';
+import { GameAccount } from './game-account';
 
 export const metadata: Metadata = { title: 'Game Playlist' };
 
@@ -9,8 +10,8 @@ export default function GamesPage() {
   return (
     <main id="main" className={styles.arcade}>
       <header className={styles.header}>
-        <Link href="/">Timosha Learning</Link>
-        <Link href="/login?next=/games">Masuk</Link>
+        <Link href="/"><span aria-hidden="true">←</span> Kembali ke beranda</Link>
+        <GameAccount returnTo="/games" />
       </header>
       <div className={styles.content}>
         <h1>Game Playlist</h1>
